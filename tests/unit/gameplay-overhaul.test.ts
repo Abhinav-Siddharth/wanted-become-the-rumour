@@ -245,6 +245,68 @@ describe("WANTED Three-Ward Gauntlet, Hunter Pack & Tactile Mechanics", () => {
     expect(sim.buildSnapshot().clockRemainingMs).toBeGreaterThanOrEqual(194_000);
   });
 
+  it("decrements clock continuously when setPaused(false) is called every frame and keeps late seed safe", () => {
+    const sim = new WantedSimulation(
+      v1MedievalTheme,
+      {},
+      makeStubApi(),
+      makeStubAudio(),
+      createInitialBeliefState(),
+      {
+        onSnapshot: () => {},
+        onManifest: () => {},
+        onPosterArtReady: () => {},
+        onPhaseChange: () => {},
+        onCrackWarning: () => {},
+      },
+    );
+
+    sim.configureRun("hunted", 1);
+    sim.startPlaying();
+    expect(sim.buildSnapshot().clockRemainingMs).toBe(180_000);
+
+    for (let i = 0; i < 40; i++) {
+      sim.setPaused(false);
+      sim.step(0.05);
+    }
+    expect(sim.buildSnapshot().clockRemainingMs).toBe(178_000);
+
+    const pausedClock = sim.buildSnapshot().clockRemainingMs;
+    for (let i = 0; i < 20; i++) {
+      sim.setPaused(true);
+      sim.step(0.05);
+    }
+    expect(sim.buildSnapshot().clockRemainingMs).toBe(pausedClock);
+
+    for (let i = 0; i < 20; i++) {
+      sim.setPaused(false);
+      sim.step(0.05);
+    }
+    expect(sim.buildSnapshot().clockRemainingMs).toBe(177_000);
+
+    const posBefore = { x: sim.buildSnapshot().player.x, y: sim.buildSnapshot().player.y };
+    const clockBeforeSeed = sim.buildSnapshot().clockRemainingMs;
+    sim.adoptLateSeed({
+      villageName: "Latehaven",
+      omenAtmosphericModifier: "AUTUMN_GALE",
+      openingLoreLine: "Sparks arrive late.",
+      relationships: [
+        { from: "baker", to: "child", trustMultiplier: 1.2, reason: "a" },
+        { from: "child", to: "merchant", trustMultiplier: 1.2, reason: "b" },
+        { from: "merchant", to: "guard", trustMultiplier: 1.2, reason: "c" },
+        { from: "guard", to: "blacksmith", trustMultiplier: 1.2, reason: "d" },
+        { from: "blacksmith", to: "innkeeper", trustMultiplier: 1.2, reason: "e" },
+        { from: "innkeeper", to: "baker", trustMultiplier: 1.2, reason: "f" },
+      ],
+      districtPropLoadout: [],
+      hunterPatrolPreset: "CLOCKWISE_SWEEP",
+    });
+    expect(sim.buildSnapshot().clockRemainingMs).toBe(clockBeforeSeed);
+    expect(sim.buildSnapshot().player.x).toBe(posBefore.x);
+    expect(sim.buildSnapshot().player.y).toBe(posBefore.y);
+    expect(sim.buildSnapshot().seed?.villageName).toBe("Latehaven");
+  });
+
   it("prevents walking through kiosks, bells, wells, racks, seals, hideouts, and props via MTV collision", () => {
     const map = buildVillageMap(v1MedievalTheme, 1);
     const staticObs = collectStaticObstacles(map);

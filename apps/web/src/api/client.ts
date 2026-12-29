@@ -72,6 +72,7 @@ export interface ApiClientCallbacks {
  */
 export class WantedApiClient {
   private envelope: SignedEnvelope | null = null;
+  private seedPromise: Promise<void> = Promise.resolve();
   private mutationQueue: Promise<void> = Promise.resolve();
   private generation = 0;
   private pendingCount = 0;
@@ -97,6 +98,8 @@ export class WantedApiClient {
     this.generation += 1;
     this.envelope = null;
     this.pendingCount = 0;
+    this.seedPromise = Promise.resolve();
+    this.mutationQueue = Promise.resolve();
     this.callbacks.onGossipFlight?.(null);
   }
 
@@ -113,39 +116,48 @@ export class WantedApiClient {
   public async seedRun(themeId: ThemeId): Promise<SeedRunResponse> {
     this.resetSession();
     const gen = this.generation;
+    let resolveSeedReady!: () => void;
+    this.seedPromise = new Promise<void>((resolve) => {
+      resolveSeedReady = resolve;
+    });
+    this.mutationQueue = this.seedPromise;
     const nonce =
       typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
         ? crypto.randomUUID().slice(0, 18)
         : `run-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
 
-    const res = await fetch("/api/seed-run", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ themeId, nonce }),
-    });
-    if (!res.ok) {
-      const errText = await res.text().catch(() => "seed_failed");
-      this.callbacks.onError?.("/api/seed-run", `HTTP ${res.status}: ${errText}`);
-      throw new Error(`seed-run failed: HTTP ${res.status}`);
+    try {
+      const res = await fetch("/api/seed-run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ themeId, nonce }),
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "seed_failed");
+        this.callbacks.onError?.("/api/seed-run", `HTTP ${res.status}: ${errText}`);
+        throw new Error(`seed-run failed: HTTP ${res.status}`);
+      }
+      const data = (await res.json()) as SeedRunResponse;
+      if (gen === this.generation) {
+        this.envelope = data.envelope;
+        const telemetry: TelemetryRecord = {
+          endpoint: "/api/seed-run",
+          atMs: Date.now(),
+          meta: data.meta,
+          sensoryTags: [...data.seed.districtPropLoadout.slice(0, 2).map((p) => p.propId.toLowerCase())],
+          payloadSummary: {
+            villageName: data.seed.villageName,
+            omen: data.seed.omenAtmosphericModifier,
+            patrol: data.seed.hunterPatrolPreset,
+            sockets: data.seed.districtPropLoadout.length || DEFAULT_DISTRICT_PROP_SOCKETS.length,
+          },
+        };
+        this.callbacks.onTelemetry?.(telemetry);
+      }
+      return data;
+    } finally {
+      resolveSeedReady();
     }
-    const data = (await res.json()) as SeedRunResponse;
-    if (gen === this.generation) {
-      this.envelope = data.envelope;
-      const telemetry: TelemetryRecord = {
-        endpoint: "/api/seed-run",
-        atMs: Date.now(),
-        meta: data.meta,
-        sensoryTags: [...data.seed.districtPropLoadout.slice(0, 2).map((p) => p.propId.toLowerCase())],
-        payloadSummary: {
-          villageName: data.seed.villageName,
-          omen: data.seed.omenAtmosphericModifier,
-          patrol: data.seed.hunterPatrolPreset,
-          sockets: data.seed.districtPropLoadout.length || DEFAULT_DISTRICT_PROP_SOCKETS.length,
-        },
-      };
-      this.callbacks.onTelemetry?.(telemetry);
-    }
-    return data;
   }
 
   public enqueueWitness(params: {

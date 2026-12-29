@@ -90,7 +90,7 @@ sequenceDiagram
 
 | Layer | Control | Verified Configuration |
 | :--- | :--- | :--- |
-| **Container Runtime** | Non-root slim image | `node:22-slim` multi-stage `Dockerfile`, `USER node`, `0.0.0.0:${PORT:-8080}`, Cloud Build `366a1552-e099-4955-84c3-efc11e631bee` (`sha256:ce8f0ee9fb8e42799aa3e1a7db52c099955a2f88e474c9ef31e2ee4456502fef`) |
+| **Container Runtime** | Non-root slim image | `node:22-slim` multi-stage `Dockerfile`, `USER node`, `0.0.0.0:${PORT:-8080}`, Cloud Build `962da7b7-0273-4ca1-a187-52e1643ec9d7` (`sha256:70a27562f2c1e4ff341f0ac59c937872c6a42c5d8453ac1a1f697b333a7e59db`) |
 | **Primary GCP IAM** | Least-privilege runtime SA | `wanted-runner@gdp-event-kcojul.iam.gserviceaccount.com` on `gdp-event-kcojul` (`488422601256`), `roles/aiplatform.user` + `roles/secretmanager.secretAccessor` on `wanted-run-hmac-secret` |
 | **Signing Secret** | Fail-closed HMAC-SHA256 | Secret Manager `wanted-run-hmac-secret` injected as `RUN_HMAC_SECRET`; refuses startup in production if unset; `crypto.timingSafeEqual` verification |
 | **Client Bundle** | Zero secrets in browser | `apps/web` and `apps/web/dist` contain `0` API keys, tokens, or HMAC secrets |
@@ -105,14 +105,14 @@ Captured by `scripts/verify-deploy.ts` into `test-results/deploy-kcojul/summary.
 
 | Variant Tag | Revision | Health | Console Errors | Seed Source (`ms`) | Witness Source (`p50 / p95`) | Gossip Source (`p50 / p95`) | Burst HTTP `429` |
 | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `v1-medieval` | `00001-tod` (`100%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`87ms`)* | `LIVE_GEMINI` (`1257 / 1316ms`) | `LIVE_GEMINI` (`1044 / 1185ms`) | `#53` (`Retry-After: 37`) |
-| `v2-edo-yokai` | `00002-quv` (`0%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`429ms`)* | `LIVE_GEMINI` (`1153 / 1167ms`) | `LIVE_GEMINI` (`1046 / 1139ms`) | `#54` (`Retry-After: 37`) |
-| `v3-gaslight` | `00003-cag` (`0%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`205ms`)* | `LIVE_GEMINI` (`1476 / 1552ms`) | `2/3 LIVE_GEMINI` (`986 / 1805ms`)** | `#54` (`Retry-After: 40`) |
-| `v4-atomic-57` | `00004-ner` (`0%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`223ms`)* | `LIVE_GEMINI` (`1167 / 1282ms`) | `LIVE_GEMINI` (`994 / 1132ms`) | `#53` (`Retry-After: 43`) |
-| `v5-masquerade` | `00005-diz` (`0%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`204ms`)* | `LIVE_GEMINI` (`1198 / 1660ms`) | `LIVE_GEMINI` (`1125 / 1264ms`) | `#53` (`Retry-After: 42`) |
+| `v1-medieval` | `00006-mug` (`100%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`87ms`)* | `LIVE_GEMINI` (`1257 / 1316ms`) | `LIVE_GEMINI` (`1044 / 1185ms`) | `#53` (`Retry-After: 37`) |
+| `v2-edo-yokai` | `00008-guv` (`0%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`429ms`)* | `LIVE_GEMINI` (`1153 / 1167ms`) | `LIVE_GEMINI` (`1046 / 1139ms`) | `#54` (`Retry-After: 37`) |
+| `v3-gaslight` | `00009-gaf` (`0%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`205ms`)* | `LIVE_GEMINI` (`1476 / 1552ms`) | `2/3 LIVE_GEMINI` (`986 / 1805ms`)** | `#54` (`Retry-After: 40`) |
+| `v4-atomic-57` | `00010-qih` (`0%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`223ms`)* | `LIVE_GEMINI` (`1167 / 1282ms`) | `LIVE_GEMINI` (`994 / 1132ms`) | `#53` (`Retry-After: 43`) |
+| `v5-masquerade` | `00011-hec` (`0%`) | `200 OK` | `0` | `FALLBACK_DETERMINISTIC` (`204ms`)* | `LIVE_GEMINI` (`1198 / 1660ms`) | `LIVE_GEMINI` (`1125 / 1264ms`) | `#53` (`Retry-After: 42`) |
 
 \* Direct `curl` check confirmed `gemini-helium` returned `HTTP_429` (`101ms`) on the new trial project `gdp-event-kcojul`, falling back cleanly to `FALLBACK_DETERMINISTIC` (`HTTP 200`, `0` UI errors).  
-\** One `v3-gaslight` gossip call crossed the `1,800ms` abort threshold (`1805ms`) and degraded cleanly to `FALLBACK_DETERMINISTIC` (`HTTP 200`). Live trailer capture against `v1-medieval` recorded `LIVE_GEMINI` gossip on `gemini-3.5-flash-lite` at `967ms` (`submission/screenshots/05-village-mind-gemini-ledger.png`).
+\** One `v3-gaslight` gossip call crossed the `1,800ms` abort threshold (`1805ms`) and degraded cleanly to `FALLBACK_DETERMINISTIC` (`HTTP 200`). Live trailer capture against `v1-medieval` recorded `LIVE_GEMINI` gossip on `gemini-3.5-flash-lite` at `967ms` (`submission/screenshots/05-village-mind-gemini-ledger.png`). Post-timer-fix live Playwright smoke check on `00006-mug` verified `03:00 -> 02:56` active countdown, `02:56 -> 02:56` Field Guide pause, `02:56 -> 02:54` resume, `2/2 LIVE_GEMINI` witness responses (`1299ms`, `1391ms`), and `0` console/page errors.
 
 ---
 

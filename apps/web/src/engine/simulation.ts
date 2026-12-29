@@ -332,8 +332,10 @@ export class WantedSimulation {
   }
 
   public setPaused(paused: boolean): void {
+    if (this.paused === paused) return;
     this.paused = paused;
     this.lastWallMs = Date.now();
+    this.pushSnapshot(true);
   }
 
   public setAimGuideEnabled(enabled: boolean): void {
@@ -592,7 +594,7 @@ export class WantedSimulation {
     this.level = level;
     this.scene = level;
     this.startingScene = level;
-    if (this.phase === "title") {
+    if (this.phase !== "playing") {
       this.map = buildVillageMap(this.theme, this.scene);
       this.staticObstacles = collectStaticObstacles(this.map);
       this.props = buildPropsFromSeed(this.map, this.theme, this.seed);
@@ -805,6 +807,13 @@ export class WantedSimulation {
       this.lastWallMs = Date.now();
       this.sceneGraceMs = SPAWN_GRACE_MS;
       this.callbacks.onPhaseChange("playing");
+      this.pushSnapshot(true);
+    }
+  }
+
+  public adoptLateSeed(seed: ProceduralVillageSeed): void {
+    if (!this.seed) {
+      this.seed = seed;
       this.pushSnapshot(true);
     }
   }
@@ -1740,9 +1749,9 @@ export class WantedSimulation {
 
   public step(rawDtSec: number): void {
     const dt = Math.min(Math.max(rawDtSec, 0), 0.05);
+    const clockTickMs = Math.min(Math.max(rawDtSec, 0), 0.25) * 1000;
     const realDtMs = dt * 1000;
     const nowWall = Date.now();
-    const wallDelta = Math.max(0, Math.min(200, nowWall - this.lastWallMs));
     this.lastWallMs = nowWall;
 
     // Scene transition banner advances with real time
@@ -1820,7 +1829,7 @@ export class WantedSimulation {
     }
     this.syncNpcsFromBelief();
 
-    this.clockRemainingMs = Math.max(0, this.clockRemainingMs - wallDelta);
+    this.clockRemainingMs = Math.max(0, this.clockRemainingMs - clockTickMs);
     this.elapsedMs += simDtMs;
     this.sceneGraceMs = Math.max(0, this.sceneGraceMs - simDtMs);
     this.hornAlertMs = Math.max(0, this.hornAlertMs - simDtMs);

@@ -75,6 +75,19 @@ export interface WantedGameStore {
   resetRunState: () => void;
 }
 
+export function computeClockForRun(difficulty: DifficultyId, startingScene: SceneId): number {
+  const base =
+    difficulty === "storybook"
+      ? 240_000
+      : difficulty === "witch_hunt"
+        ? 150_000
+        : difficulty === "nightmare"
+          ? 120_000
+          : 180_000;
+  const levelPenalty = startingScene === 3 ? 25_000 : startingScene === 2 ? 15_000 : 0;
+  return Math.max(90_000, base - levelPenalty);
+}
+
 export const useGameStore = create<WantedGameStore>((set) => ({
   theme: null,
   seed: null,
@@ -112,9 +125,28 @@ export const useGameStore = create<WantedGameStore>((set) => ({
   snapshot: null,
 
   setTheme: (theme) => set({ theme }),
-  setDifficulty: (difficulty) => set({ difficulty }),
-  setLevel: (level) => set({ level, startingScene: level }),
-  setStartingScene: (startingScene) => set({ startingScene, level: startingScene }),
+  setDifficulty: (difficulty) =>
+    set((s) => ({
+      difficulty,
+      clockRemainingMs:
+        s.phase === "playing" ? s.clockRemainingMs : computeClockForRun(difficulty, s.startingScene),
+    })),
+  setLevel: (level) =>
+    set((s) => ({
+      level,
+      startingScene: level,
+      clockRemainingMs:
+        s.phase === "playing" ? s.clockRemainingMs : computeClockForRun(s.difficulty, level),
+    })),
+  setStartingScene: (startingScene) =>
+    set((s) => ({
+      startingScene,
+      level: startingScene,
+      clockRemainingMs:
+        s.phase === "playing"
+          ? s.clockRemainingMs
+          : computeClockForRun(s.difficulty, startingScene),
+    })),
   advanceNextNight: () => {
     let next: NightLevel = 1;
     set((s) => {
@@ -200,11 +232,11 @@ export const useGameStore = create<WantedGameStore>((set) => ({
       },
     })),
   resetRunState: () =>
-    set({
+    set((s) => ({
       belief: createInitialBeliefState(),
       phase: "playing",
       guideOpen: false,
-      clockRemainingMs: 180_000,
+      clockRemainingMs: computeClockForRun(s.difficulty, s.startingScene),
       endReason: "",
       escapedExitLabel: null,
       inFlightGossip: null,
@@ -224,7 +256,7 @@ export const useGameStore = create<WantedGameStore>((set) => ({
         startedAtMs: 0,
         cinematicActive: false,
       },
-    }),
+    })),
 }));
 
 export function getLatestMeta(store: WantedGameStore): InferenceMeta | null {

@@ -6,16 +6,16 @@ Zero power rules are hardcoded to props. The server sends raw physical `sensoryT
 
 ## Live Cloud Run deployments on `gdp-event-kcojul`
 
-Project: `gdp-event-kcojul`, number `488422601256`, region `us-central1`, runtime service account `wanted-runner@gdp-event-kcojul.iam.gserviceaccount.com`, Cloud Build `366a1552-e099-4955-84c3-efc11e631bee`.
+Project: `gdp-event-kcojul`, number `488422601256`, region `us-central1`, runtime service account `wanted-runner@gdp-event-kcojul.iam.gserviceaccount.com`, Cloud Build `962da7b7-0273-4ca1-a187-52e1643ec9d7`.
 
 | Variant tag | World and title | Renderer and gameplay setup | Traffic | Live URL |
 | :--- | :--- | :--- | :---: | :--- |
 | Root default | Oakhaven, `v1-medieval` | Production root URL | 100% to `v1-medieval` | https://wanted-game-488422601256.us-central1.run.app |
-| `v1-medieval`, `00001-tod` | Oakhaven, 3 Wards | Three.js 2.5D diorama, cobble bump relief, 2048px shadows, aim cone, 20 TTS voices | 100% | https://v1-medieval---wanted-game-shgg4xutaq-uc.a.run.app |
-| `v2-edo-yokai`, `00002-quv` | Kurokawa | Three.js orthographic paper diorama, torii and sakura rooftops | 0% | https://v2-edo-yokai---wanted-game-shgg4xutaq-uc.a.run.app |
-| `v3-gaslight`, `00003-cag` | Blackfriars Wharf | PixiJS v8 raycast gas-lamp cones, amplified sound rings | 0% | https://v3-gaslight---wanted-game-shgg4xutaq-uc.a.run.app |
-| `v4-atomic-57`, `00004-ner` | Sundown Flats, 1957 | PixiJS v8 pulp cel shading, 1.6x fast gossip relays | 0% | https://v4-atomic-57---wanted-game-shgg4xutaq-uc.a.run.app |
-| `v5-masquerade`, `00005-diz` | Isola delle Ombre | PixiJS v8 canal shimmer, crowd-blend stealth clusters | 0% | https://v5-masquerade---wanted-game-shgg4xutaq-uc.a.run.app |
+| `v1-medieval`, `00006-mug` | Oakhaven, 3 Wards | Three.js 2.5D diorama, cobble bump relief, 2048px shadows, aim cone, 20 TTS voices | 100% | https://v1-medieval---wanted-game-shgg4xutaq-uc.a.run.app |
+| `v2-edo-yokai`, `00008-guv` | Kurokawa | Three.js orthographic paper diorama, torii and sakura rooftops | 0% | https://v2-edo-yokai---wanted-game-shgg4xutaq-uc.a.run.app |
+| `v3-gaslight`, `00009-gaf` | Blackfriars Wharf | PixiJS v8 raycast gas-lamp cones, amplified sound rings | 0% | https://v3-gaslight---wanted-game-shgg4xutaq-uc.a.run.app |
+| `v4-atomic-57`, `00010-qih` | Sundown Flats, 1957 | PixiJS v8 pulp cel shading, 1.6x fast gossip relays | 0% | https://v4-atomic-57---wanted-game-shgg4xutaq-uc.a.run.app |
+| `v5-masquerade`, `00011-hec` | Isola delle Ombre | PixiJS v8 canal shimmer, crowd-blend stealth clusters | 0% | https://v5-masquerade---wanted-game-shgg4xutaq-uc.a.run.app |
 
 ## Controls and aiming
 
@@ -44,6 +44,7 @@ Breaching into the next ward adds 15 seconds to the sunrise clock.
 
 ## Submission kit
 
+- Public YouTube demo video: https://youtu.be/0WC2wvRSyxo
 - Kaggle writeup under 1,500 words: [submission/KAGGLE_WRITEUP.md](submission/KAGGLE_WRITEUP.md)
 - Cover image at 1600x900: [submission/cover-image.png](submission/cover-image.png)
 - Demo and trailer video at 1280x720, 79.4s stereo AAC: [submission/wanted-demo-trailer.mp4](submission/wanted-demo-trailer.mp4)
@@ -97,7 +98,7 @@ npm start
 # Offline fallback mode without GCP calls
 DISABLE_LIVE_GEMINI=true npm start
 
-# Unit tests: 6 files, 45 tests
+# Unit tests: 6 files, 46 tests
 npx vitest run
 
 # Playwright E2E for the flagship medieval theme

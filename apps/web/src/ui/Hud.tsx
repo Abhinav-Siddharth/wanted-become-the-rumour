@@ -584,10 +584,27 @@ export function Hud({
             <div className="relative z-10">
               <CelestialClockMedallion accent={theme.palette.accent} />
             </div>
-            <div className="gilded-oak-bar rounded-full pl-6 pr-4 py-1.5 font-display text-lg font-black tracking-[0.12em] text-[#fff1ce] leading-none">
+            <div
+              className={`gilded-oak-bar rounded-full pl-6 pr-4 py-1.5 font-display text-lg font-black tracking-[0.12em] tabular-nums leading-none border transition-colors ${
+                clockRemainingMs <= 20_000
+                  ? "border-[#c82d1f] text-[#ff9b85] animate-horn-pulse"
+                  : clockRemainingMs <= 45_000
+                    ? "border-[#e89b3c] text-[#ffd166]"
+                    : "text-[#fff1ce]"
+              }`}
+            >
               {formatClock(clockRemainingMs)}
             </div>
           </div>
+
+          {guideOpen && (
+            <div
+              className="gilded-oak-bar px-2.5 py-0.5 rounded-sm border border-[#e89b3c] font-display text-[10px] font-black tracking-[0.18em] uppercase text-[#ffd166]"
+              data-testid="clock-paused-badge"
+            >
+              PAUSED
+            </div>
+          )}
 
           <div className="flex flex-wrap justify-end items-center gap-1.5">
             <button

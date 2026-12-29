@@ -5,6 +5,14 @@ import { expect, test, type Page } from "@playwright/test";
 const THEME = process.env.THEME || "v1-medieval";
 const SHOT_DIR = join(process.cwd(), "test-results", THEME);
 
+function parseClockSeconds(text: string): number {
+  const m = text.match(/(\d{2}):(\d{2})/);
+  if (!m) {
+    throw new Error(`Could not parse MM:SS clock from "${text}"`);
+  }
+  return Number(m[1]) * 60 + Number(m[2]);
+}
+
 interface DebugCoords {
   player: { x: number; y: number };
   props: Array<{ socketId: string; propId: string; x: number; y: number; toppled: boolean }>;
@@ -123,12 +131,20 @@ test(`WANTED E2E loop (${THEME})`, async ({ page }) => {
   // Enter courtyard
   await page.getByTestId("play-button").click();
   await expect(page.getByTestId("sunrise-clock")).toBeVisible();
+  const clockStartText = await page.getByTestId("sunrise-clock").innerText();
+  const clockStartSec = parseClockSeconds(clockStartText);
   await page.mouse.move(940, 420);
   await page.waitForTimeout(1000);
   await page.screenshot({ path: join(SHOT_DIR, "02-courtyard.png") });
 
   // Give opening villagers 2-3s to step right into Bakery Square crossroads
   await page.waitForTimeout(2200);
+  const clockAfterText = await page.getByTestId("sunrise-clock").innerText();
+  const clockAfterSec = parseClockSeconds(clockAfterText);
+  expect(
+    clockAfterSec,
+    `expected sunrise clock to count down (${clockStartText} -> ${clockAfterText})`,
+  ).toBeLessThan(clockStartSec);
 
   // Topple opening courtyard lantern
   let coords = await page.evaluate(() => {
@@ -254,9 +270,21 @@ test(`WANTED E2E loop (${THEME})`, async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByTestId("village-mind-drawer")).toBeHidden();
 
-  // Verify in-run [H] Field Guide hotkey opens & pauses cleanly
+  // Verify in-run [H] Field Guide hotkey opens & pauses the countdown cleanly
   await page.keyboard.press("KeyH");
   await expect(page.getByTestId("field-guide-modal")).toBeVisible();
+  await expect(page.getByTestId("clock-paused-badge")).toBeVisible();
+  const pausedClockBefore = parseClockSeconds(
+    await page.getByTestId("sunrise-clock").innerText(),
+  );
+  await page.waitForTimeout(1100);
+  const pausedClockAfter = parseClockSeconds(
+    await page.getByTestId("sunrise-clock").innerText(),
+  );
+  expect(
+    pausedClockAfter,
+    "expected sunrise clock to stay paused while Field Guide is open",
+  ).toBe(pausedClockBefore);
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("field-guide-modal")).toBeHidden();
 

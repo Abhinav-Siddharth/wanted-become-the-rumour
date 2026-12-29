@@ -7,7 +7,7 @@
 **Project links:**
 - Live Cloud Run app: https://wanted-game-488422601256.us-central1.run.app
 - Public GitHub repo: https://github.com/Abhinav-Siddharth/wanted-become-the-rumour
-- Demo video: `submission/wanted-demo-trailer.mp4`. Replace with your public or unlisted YouTube link on Kaggle before submitting.
+- Demo video: https://youtu.be/0WC2wvRSyxo
 - Visuals: `submission/cover-image.png` and `submission/screenshots/`.
 
 ## Overview and problem statement
@@ -90,7 +90,7 @@ Cloud Run runs a single non-root `node:22-slim` container binding `0.0.0.0` on p
 
 Session state stays 100 percent stateless across Cloud Run instances through an `HMAC-SHA256` signed client envelope under 18 KB. The signing secret comes from Secret Manager as `wanted-run-hmac-secret`, and production refuses startup if unset. An LRU-bounded IP burst limiter capped at 60 requests per minute runs ahead of HMAC checks. New session creation caps at 12 per hour per IP, and each run enforces 35 text calls, 3 poster calls, and a 32 KB body cap. On the client, monotonic clock clamping prevents time inflation.
 
-In headless verification across the build, 6 Vitest suites pass all 45 unit tests covering belief math, tie breakers, timeout fallback, HMAC tampering, 3-minute timer pause, solid collision, and mouse aiming. Automated Playwright end-to-end tests complete the full rumour-to-poster loop with zero console or page errors. Live Cloud Run verification hits `LIVE_GEMINI` inference around 967 ms for witness and gossip turns on `gemini-3.5-flash-lite` while returning HTTP 429 cleanly under burst traffic.
+In headless verification across the build, 6 Vitest suites pass all 46 unit tests covering belief math, tie breakers, timeout fallback, HMAC tampering, 3-minute timer countdown and Field Guide pause, late-seed preservation, solid collision, and mouse aiming. Automated Playwright end-to-end tests complete the full rumour-to-poster loop with zero console or page errors. Live Cloud Run verification hits `LIVE_GEMINI` inference around 967 ms for witness and gossip turns on `gemini-3.5-flash-lite` while returning HTTP 429 cleanly under burst traffic.
 
 ## How judges can test the live deployment
 

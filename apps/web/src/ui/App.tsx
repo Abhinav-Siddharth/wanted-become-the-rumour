@@ -65,7 +65,11 @@ export function App() {
       try {
         const res = await api.seedRun(theme.id);
         useGameStore.getState().setSeedResult(res.seed, res.beliefState);
-        sim.applySeedAndStart(res.seed, res.beliefState, enterPlaying);
+        if (!enterPlaying && useGameStore.getState().phase !== "title") {
+          sim.adoptLateSeed(res.seed);
+        } else {
+          sim.applySeedAndStart(res.seed, res.beliefState, enterPlaying);
+        }
       } catch (err) {
         useGameStore.getState().setSeeding(false);
         useGameStore
@@ -153,12 +157,13 @@ export function App() {
     const frame = (ts: number) => {
       const rawDt = (ts - lastTs) / 1000;
       lastTs = ts;
+      const wallDt = Math.min(Math.max(rawDt, 0), 0.25);
       const clampedDt = Math.min(Math.max(rawDt, 0), 0.05);
 
       const st = useGameStore.getState();
       sim.setPaused(st.guideOpen);
       sim.setAimGuideEnabled(st.aimGuideEnabled);
-      sim.step(clampedDt);
+      sim.step(wallDt);
       const snap = sim.buildSnapshot();
       snap.drawerOpen = st.drawerOpen;
       const simDt = st.guideOpen ? 0 : clampedDt * (snap.posterCinematic?.active ? 0.15 : 1);
