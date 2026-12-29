@@ -1,0 +1,157 @@
+{
+  "skills": {
+    "architect": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "75d659d5af17927d4d01b95feb82e3f88f5c00cbcc7efb27ccf5b35f8d2a4f27",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/architect/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "arena": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "63fe603dad8291d3d320cfa491a4cf7e1753903dbf599ca3146fcced96ce6ca0",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/arena/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "aura-check": {
+      "commit": "a1f7f03bb42a1e83f196905018f3c8febba28ef8",
+      "computedHash": "d7814bdd07b7f35217e6af8bd26a5a657ee3418b9db04477726ba451f9fd97be",
+      "installMode": "copy",
+      "skillPath": "skills/aura-check/SKILL.md",
+      "source": "lucifertrj/xqcstack",
+      "sourceType": "github"
+    },
+    "cook-mode": {
+      "commit": "a1f7f03bb42a1e83f196905018f3c8febba28ef8",
+      "computedHash": "df29e7df48506e0ce910364c7abf013f1e5a7ca9ad77869008dfe71ba9c789f8",
+      "installMode": "copy",
+      "skillPath": "skills/cook-mode/SKILL.md",
+      "source": "lucifertrj/xqcstack",
+      "sourceType": "github"
+    },
+    "create-verification-skill": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "31c6b5b22baa59f8963c21acef73ff225d557dc76b01465ea41abc870607c9de",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/create-verification-skill/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "game-glossary": {
+      "commit": "a1f7f03bb42a1e83f196905018f3c8febba28ef8",
+      "computedHash": "28715e3a09e77bb23aa1133a6388acf15a04685ebdc4a0dcb8677e1a283d5ecc",
+      "installMode": "copy",
+      "skillPath": "skills/game-glossary/SKILL.md",
+      "source": "lucifertrj/xqcstack",
+      "sourceType": "github"
+    },
+    "good-cop-bad-cop": {
+      "commit": "a1f7f03bb42a1e83f196905018f3c8febba28ef8",
+      "computedHash": "5a21af7145877527bc2433aa3172bb03b1dfd0daa916b136c1b286f3b6ee0d03",
+      "installMode": "copy",
+      "skillPath": "skills/good-cop-bad-cop/SKILL.md",
+      "source": "lucifertrj/xqcstack",
+      "sourceType": "github"
+    },
+    "grill-me": {
+      "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "interrogate": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "fe59a688c7c4074c0c0550df1c336f39c944cc11807028128f3994b8603875c4",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/interrogate/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "narrate-it": {
+      "commit": "a1f7f03bb42a1e83f196905018f3c8febba28ef8",
+      "computedHash": "f5efa152ffbd9d569c9ed39d6c91250b395cba933099d3f0b439ad648dcb0c33",
+      "installMode": "copy",
+      "skillPath": "skills/narrate-it/SKILL.md",
+      "source": "lucifertrj/xqcstack",
+      "sourceType": "github"
+    },
+    "poteto-mode": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "67a77f5d3b134feb7e2b656f6aeaf9414aa924b013f2fb293f8c4aac83ec2385",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/poteto-mode/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "principle-boundary-discipline": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "a71373be3a3262d674bc2072f04163be9e1c2c87771068bfd027f757266facee",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/principle-boundary-discipline/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "principle-experience-first": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "7e4608c81af0efa3aaa472ae90d6bb790db47d4678419f0fdda75f81f451a520",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/principle-experience-first/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "principle-guard-the-context-window": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "d0b6808ab070ab9d020c718687d3f96324833144537d1e635762c90861fe8821",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/principle-guard-the-context-window/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "principle-prove-it-works": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "e1903c637f60b63a8ded3ca9ec60d132190f0473085581be7fcf1fb8cb18bb49",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/principle-prove-it-works/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "principle-type-system-discipline": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "f8182ea7c103809db288517b608c868dc304dd5ccc63c0bfb5fb9f7fd9632751",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/principle-type-system-discipline/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "super-overload": {
+      "commit": "a1f7f03bb42a1e83f196905018f3c8febba28ef8",
+      "computedHash": "4aa0f54f63b2e6d3dc4d87470e467bcee69a8ca899ebc9de1057c81613fbfbf8",
+      "installMode": "copy",
+      "skillPath": "skills/super-overload/SKILL.md",
+      "source": "lucifertrj/xqcstack",
+      "sourceType": "github"
+    },
+    "typescript-best-practices": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "fb35e49d1b6a48fa42d81fff0e4e9834b8f98e0ebcf188203680f1f4265df690",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/typescript-best-practices/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "4bbcb6719a8f0f6f7fb46752e1c360791d7758a837708e300a06fc7d6907938c",
+      "installMode": "copy",
+      "skillPath": "harness/pstack/claude-code/skills/unslop/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,14 @@
+node_modules/
+**/dist/
+.env
+.env.*
+*.local
+test-results/
+playwright-report/
+apps/web/assets-bakeoff/
+*.log
+npm-debug.log*
+.DS_Store
+scratch/
+*.webm
+/tmp/
